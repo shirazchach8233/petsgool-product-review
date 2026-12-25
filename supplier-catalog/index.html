@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petsgool — Supplier Product Catalogue</title>
+<style>
+:root{--ink:#1f2e35;--muted:#61717b;--line:#d9e3e7;--accent:#087970;--accentDark:#075e57;--paper:#fff;--bg:#f3f7f8;--green:#08775d;--red:#a64035;--amber:#99640b;--navy:#183b47}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accentDark);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #79cbbf;outline-offset:2px}
+header{background:var(--navy);color:#fff;padding:38px 0 31px}.wrap{width:min(1510px,calc(100% - 56px));margin:0 auto}.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:#bce0de}.hero{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;flex-wrap:wrap}h1{font-size:clamp(28px,4vw,43px);letter-spacing:-.035em;line-height:1.15;margin:10px 0 9px;font-weight:730}.subtitle{color:#cfe1e3;max-width:760px;font-size:15px;margin:0}.stamp{color:#d1e0e2;border:1px solid #53737a;border-radius:8px;padding:8px 13px;font-size:12px;white-space:nowrap}
+main{padding:26px 0 50px}.summary-grid{display:grid;grid-template-columns:1.18fr 1fr 1fr 1fr;gap:12px;margin-bottom:17px}.metric{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 17px;min-height:105px}.metric.feature{background:#e0f2ee;border-color:#b7ded6}.metric .name{font-weight:700;font-size:13px;color:var(--navy)}.metric .num{font-size:30px;line-height:1.1;letter-spacing:-.04em;font-weight:760;margin:8px 0}.metric .sub{font-size:12px;color:var(--muted)}.sourceBtn{width:100%;text-align:left}.sourceBtn:hover{border-color:#77bfb5}.sourceBtn.current{box-shadow:inset 0 0 0 2px var(--accent);border-color:var(--accent)}.note{padding:12px 15px;background:#eef4f5;border:1px solid var(--line);border-radius:9px;color:#50616a;font-size:13px;margin-bottom:18px}.note strong{color:var(--navy)}.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:17px;margin-bottom:18px;box-shadow:0 1px 3px #16384708}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.panel-head h2{font-size:19px;margin:0;letter-spacing:-.02em}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{padding:8px 12px;border:1px solid #cddce0;background:white;border-radius:7px;color:var(--ink);font-weight:650;white-space:nowrap}.btn:hover{background:#f2f8f7;border-color:#8dc4b9}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.primary:hover{background:var(--accentDark)}.btn:disabled{opacity:.4;cursor:not-allowed}.filters{display:grid;grid-template-columns:2.2fr 1.25fr 1.3fr 1.3fr 1fr;gap:10px}.secondfilters{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr 1fr;gap:10px;margin-top:10px}.control{min-width:0}.control label{display:block;font-size:11px;font-weight:720;text-transform:uppercase;letter-spacing:.045em;color:#61717b;margin:0 0 5px 1px}.control input,.control select{width:100%;min-height:40px;border:1px solid #ccdadd;border-radius:7px;padding:8px 10px;background:white;color:var(--ink)}.control input::placeholder{color:#93a1a6}.row-info{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:15px 0 9px;flex-wrap:wrap}.row-info strong{font-weight:750;color:var(--navy)}#filterNote{color:var(--muted);font-size:12px}.pagination{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pagination .btn{padding:6px 11px}.page-label{font-size:12px;color:#586b75;font-variant-numeric:tabular-nums}
+.table-container{width:100%;overflow:auto;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:1050px;background:white}th{text-align:left;background:#f0f5f6;color:#526871;text-transform:uppercase;font-size:11px;letter-spacing:.045em;font-weight:750;white-space:nowrap;padding:12px;position:sticky;top:0;z-index:2;border-bottom:1px solid #dce6ea}td{padding:12px;border-bottom:1px solid #e7eff1;vertical-align:top}tbody tr.product:hover{background:#f6faf9}tbody tr:last-child td{border-bottom:0}.product-name{font-weight:700;color:#20383e;line-height:1.35;display:block;min-width:220px;max-width:400px}.meta,.minor{color:var(--muted);font-size:12px;line-height:1.45}.meta{margin-top:5px}.supplier{font-size:11px;font-weight:750;display:inline-block;border-radius:5px;padding:3px 7px;white-space:nowrap}.supplier.m{background:#e1f1ec;color:#14604e}.supplier.i{background:#e7ecf9;color:#344b8c}.supplier.a{background:#dff1f7;color:#14627e}.price{font-size:15px;font-weight:770;white-space:nowrap;display:block;color:#193b42;font-variant-numeric:tabular-nums}.reg{color:#687980;font-size:11px;line-height:1.4;margin-top:4px;white-space:nowrap}.strike{text-decoration:line-through}.sale{color:#08755e;font-size:11px;font-weight:750;margin-top:4px}.stock{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;font-size:12px;font-weight:650}.stock:before{content:"";width:7px;height:7px;border-radius:50%;background:#8799a1}.stock.in:before{background:#1c9e77}.stock.out:before{background:#cf594d}.stock.back:before{background:#ce9b27}.stock.in{color:#12785e}.stock.out{color:#a34035}.stock.back{color:#93630b}.sku{font:12px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;max-width:180px;display:block}.details-btn{border:1px solid #c9dbdd;border-radius:6px;background:white;font-weight:700;padding:7px 10px;color:#156b64;white-space:nowrap}.details-btn:hover{background:#e9f7f5}.tag{font-size:11px;font-weight:600;color:#48646d;background:#edf4f5;border-radius:5px;padding:3px 6px;display:inline-block;margin:2px 4px 2px 0}
+.detail-row>td{background:#f3f8f8;padding:16px 18px 20px;border-bottom:2px solid #c6dedb}.dhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid #d3e4e5}.dhead strong{font-size:16px;color:#1b4047}.dgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.dbox{background:white;border:1px solid #d9e6e8;border-radius:9px;padding:13px;min-width:0}.dbox h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px;color:#36565d}.dbox.wide{grid-column:span 2}.dbox.full{grid-column:1/-1}dl{display:grid;grid-template-columns: minmax(100px, 1fr) 1.5fr;gap:7px 9px;margin:0}dt{color:#667b82;font-size:12px}dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;font-size:12px;font-weight:600}.facts-list{padding-left:17px;margin:0;max-height:350px;overflow:auto}.facts-list li{margin:4px 0}.measurements{display:flex;flex-wrap:wrap;gap:3px}.detailtable{min-width:0;width:100%;overflow:auto;font-size:12px}.detailtable th{position:static;font-size:10px;padding:7px;white-space:normal}.detailtable td{padding:7px;overflow-wrap:anywhere}.detailtable tr:last-child td{border-bottom:0}.detailtable_wrap{overflow:auto;margin:8px 0}.image-list a{display:inline-block;border:1px solid #d5e2e4;border-radius:5px;padding:5px 8px;font-size:12px;margin:3px 2px}.empty{padding:32px;text-align:center;color:var(--muted)}.footnote{font-size:12px;color:var(--muted);line-height:1.65}.method{margin-top:22px;background:white;border-radius:11px;border:1px solid var(--line);padding:18px}.method h2{margin:0 0 8px;font-size:17px}.method p,.method li{font-size:13px;color:#52666e}.method ul{padding-left:19px;margin:6px 0}.method .sourceList{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.sourceList a{font-size:12px;border:1px solid #d0dfe1;padding:6px 10px;border-radius:5px}.bottom-pager{margin-top:12px;justify-content:flex-end}.muted{color:var(--muted)}.nowrap{white-space:nowrap}
+@media(max-width:1000px){.wrap{width:calc(100% - 28px)}.summary-grid{grid-template-columns:repeat(2,1fr)}.filters,.secondfilters{grid-template-columns:repeat(2,minmax(0,1fr))}.control.search{grid-column:1/-1}.dgrid{grid-template-columns:1fr 1fr}.dbox.wide{grid-column:1/-1}}
+@media(max-width:550px){header{padding:25px 0}.summary-grid{gap:8px}.metric{padding:12px}.metric .num{font-size:25px}.metric .name{font-size:12px}.panel{padding:10px}.actions .btn{font-size:12px}.dgrid{grid-template-columns:1fr}.dbox.wide,.dbox.full{grid-column:auto}}
+@media print{header{background:#fff;color:#000;padding:10px 0}.eyebrow,.subtitle,.stamp{color:#333}.panel-head .actions,.filters,.secondfilters,.pagination,.details-btn{display:none}.wrap{width:100%}.panel{padding:0;border:0}.table-container{overflow:visible;}table{min-width:0;font-size:10px}th,td{padding:4px}.method{break-before:page}.summary-grid{gap:4px}.metric{min-height:auto}.price{font-size:12px}body{background:white}a{color:#000}.product-name{min-width:0;max-width:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="eyebrow">Petsgool · research catalogue</div>
+  <div class="hero"><div><h1>Supplier product catalogue</h1><p class="subtitle">A single searchable catalogue of published products, prices, variations and technical details from three Indian pet and aquarium suppliers.</p></div><div class="stamp">Snapshot · 26 December 2026</div></div>
+</div></header>
+<main class="wrap">
+  <section class="summary-grid" aria-label="Catalogue coverage">
+    <button class="metric feature sourceBtn current" data-source=""><div class="name">All suppliers</div><div class="num">2,413</div><div class="sub">Main products · 2,537 variations</div></button>
+    <button class="metric sourceBtn" data-source="Maple Pets"><div class="name">Maple Pets</div><div class="num">722</div><div class="sub">Products · 41 variants</div></button>
+    <button class="metric sourceBtn" data-source="Aqua Impex"><div class="name">Aqua Impex</div><div class="num">348</div><div class="sub">Products · no variants in feed</div></button>
+    <button class="metric sourceBtn" data-source="Aquanature Online"><div class="name">Aquanature Online</div><div class="num">1,343</div><div class="sub">Products · 2,496 variants</div></button>
+  </section>
+  <div class="note"><strong>Coverage:</strong> 4,950 catalog records retrieved from the suppliers’ public product feeds. Main products and variants are counted separately. Prices are displayed in INR as reported by each seller; they may change. Report includes searchable factual fields and extracted specifications, not a copy of the suppliers’ full page content.</div>
+  <section class="panel">
+    <div class="panel-head"><h2>Explore the catalogue</h2><div class="actions"><button class="btn" id="reset">Reset filters</button><button class="btn" id="exportFiltered">Export filtered CSV</button><button class="btn primary" id="exportAll">Export all records CSV</button></div></div>
+    <div class="filters">
+      <div class="control search"><label for="query">Search product, SKU or model</label><input id="query" type="search" placeholder="e.g. Fluval 407, Hikari, 500 ml" autocomplete="off"></div>
+      <div class="control"><label for="supplier">Supplier</label><select id="supplier"><option value="">All suppliers</option><option>Maple Pets</option><option>Aqua Impex</option><option>Aquanature Online</option></select></div>
+      <div class="control"><label for="category">Category</label><select id="category"><option value="">All categories</option></select></div>
+      <div class="control"><label for="brand">Brand</label><select id="brand"><option value="">All brands</option></select></div>
+      <div class="control"><label for="stock">Availability</label><select id="stock"><option value="">All availability</option><option>In stock</option><option>Out of stock</option><option>Backorder</option><option>Not provided</option></select></div>
+    </div>
+    <div class="secondfilters">
+      <div class="control"><label for="recordType">Records</label><select id="recordType"><option value="main">Main products</option><option value="all">Products and variations</option><option value="variants">Variations only</option></select></div>
+      <div class="control"><label for="minPrice">Min. price (₹)</label><input id="minPrice" type="number" min="0" step="1" placeholder="Any"></div>
+      <div class="control"><label for="maxPrice">Max. price (₹)</label><input id="maxPrice" type="number" min="0" step="1" placeholder="Any"></div>
+      <div class="control"><label for="sort">Sort by</label><select id="sort"><option value="name">Product name A–Z</option><option value="source">Supplier</option><option value="priceAsc">Price low to high</option><option value="priceDesc">Price high to low</option><option value="rating">Rating high to low</option></select></div>
+      <div class="control"><label for="pageSize">Rows per page</label><select id="pageSize"><option>50</option><option>100</option><option>200</option></select></div>
+    </div>
+    <div class="row-info"><div><strong id="resultCount" aria-live="polite">Loading catalogue…</strong><div id="filterNote"></div></div><div class="pagination"><button class="btn" data-page="prev">Previous</button><span class="page-label"></span><button class="btn" data-page="next">Next</button></div></div>
+    <div class="table-container"><table><thead><tr><th>Product / brand</th><th>Supplier</th><th>Current price (₹)</th><th>Availability</th><th>SKU</th><th>Categories</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="pagination bottom-pager"><button class="btn" data-page="prev">Previous</button><span class="page-label"></span><button class="btn" data-page="next">Next</button></div>
+  </section>
+  <section class="method" id="methodology">
+    <h2>Data sources and limitations</h2>
+    <div class="sourceList"><a href="https://www.maplepets.in/" target="_blank" rel="noopener noreferrer">Maple Pets website</a><a href="https://aqua-impex.com/" target="_blank" rel="noopener noreferrer">Aqua Impex website</a><a href="https://aquanatureonline.com/" target="_blank" rel="noopener noreferrer">Aquanature Online website</a></div>
+    <ul>
+      <li><strong>Maple Pets:</strong> public WooCommerce Store API pages 1–8 (page 9 empty); variation feed 41 records. Four variants were returned by the variation feed but omitted from their parent’s variation list; they are marked “feed-only” in their details.</li>
+      <li><strong>Aqua Impex:</strong> public Store API pages 1–4 (page 5 empty), accessed for the Indian market. Variation feed empty. Some product pages display expiry dates not present in the Store API; one example was verified directly. Expiry dates have not been verified across every individual page.</li>
+      <li><strong>Aquanature Online:</strong> public Store API pages 1–14 (page 15 empty). The website’s shop showed 1,343 main products, matching the feed. All 2,496 parent-referenced variants were recovered.</li>
+      <li><strong>Price interpretation:</strong> current, regular and sale amounts were read from the seller’s minor-unit price fields and converted to INR. For variants with no sale flag, a lower current price relative to the regular price is used as the discount indicator. A displayed ₹0 is a reported zero amount, not a confirmation that an item is free. For variable products, the reported price range and per-variant prices are separate. Prices and stock may change and should be confirmed at the seller’s source.</li>
+      <li><strong>Field coverage:</strong> this includes all records returned by the public feeds as retrieved, not private stock quantities, private wholesale pricing, checkout-specific taxes or delivery costs, customer data, hidden products, page-only custom fields or unverified GTINs. Missing fields are marked “Not provided.” Product names and supplier category/brand labels are preserved. Attributes, factual labeled specifications, technical tables, nutrition measurements and matching descriptive terms have been extracted; general marketing prose, directions and images are not copied. Extracted values and terms may refer to related sizes/models or context, so verify against the linked product page.</li>
+      <li><strong>Images:</strong> source image links are included in the detail view where published. The report itself works offline; source links require internet access. CSV exports contain the same factual record fields, with nested details serialized as structured text.</li>
+    </ul>
+    <p class="footnote">Public catalogue endpoint: <code>/wp-json/wc/store/v1/products</code>; variant collection: <code>?type=variation</code>. Each record is linked to its original source page. Retrieval date: 26 December 2026 (India).</p>
+  </section>
+</main>
+
+<script>
+"use strict";
+(async function startCatalogue(){
+let items;
+try {
+  const response=await fetch('./catalog-data.json.gz',{cache:'no-cache'});
+  if(!response.ok) throw new Error('Catalogue data unavailable ('+response.status+')');
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  if(bytes[0]===31 && bytes[1]===139) {
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    items=JSON.parse(await new Response(stream).text());
+  } else {
+    items=JSON.parse(new TextDecoder().decode(bytes));
+  }
+  if(!Array.isArray(items)||items.length!==4950) throw new Error('Catalogue record count mismatch');
+} catch(error) {
+  document.getElementById('resultCount').textContent='Unable to load catalogue data';
+  document.getElementById('filterNote').textContent='Please reload the page in a current browser. '+error.message;
+  return;
+}
+
+const key=p=>p.source+'|'+p.id;
+const parents=new Map(items.filter(p=>p.type!=='variation').map(p=>[key(p),p]));
+const byParent=new Map();
+for(const p of items){if(p.type==='variation'){const k=p.source+'|'+p.parent;if(!byParent.has(k))byParent.set(k,[]);byParent.get(k).push(p)}}
+const $=id=>document.getElementById(id);
+const nfmt=new Intl.NumberFormat('en-IN');
+const currency=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2,minimumFractionDigits:0});
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=x=>{try{const u=new URL(x);return u.protocol==='https:'||u.protocol==='http:'?esc(u.href):'#'}catch{return '#'}};
+const missing='Not provided';
+const text=x=>x===undefined||x===null||x===''?'<span class="muted">'+missing+'</span>':esc(x);
+const money=x=>x==null?missing:currency.format(x);
+const formatPrice=p=>p.min!=null&&p.max!=null&&p.min!==p.max?money(p.min)+' – '+money(p.max):money(p.price);
+const yes=x=>x===true?'Yes':x===false?'No':null;
+const optionLabel=x=>String(x).trim();
+const unique=a=>[...new Set(a.filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+const tokens=p=>[p.name,p.sku,p.variant,p.id,p.source,p.brands.join(' '),p.categories.join(' '),p.tags.join(' '),JSON.stringify(p.attrs),JSON.stringify(p.specs||[]),JSON.stringify(p.tables||[]),JSON.stringify(p.terms||{}),p.measurements?.join(' ')||''].join(' ').toLowerCase();
+for(const p of items){p.search=tokens(p);if(p.type!=='variation'){let v=byParent.get(key(p))||[];p.search+=' '+v.map(x=>x.sku+' '+x.variant).join(' ').toLowerCase()}}
+let filtered=[],page=1,expanded=new Set();
+function populate(){
+ const s=$('supplier').value;
+ const subset=items.filter(p=>!s||p.source===s);
+ for(const [id,field,title] of [['brand','brands','All brands'],['category','categories','All categories']]){
+  const current=$(id).value;const opts=unique(subset.flatMap(p=>p[field]||[]));
+  $(id).innerHTML='<option value="">'+title+'</option>'+opts.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+  if(opts.includes(current))$(id).value=current;
+ }
+ document.querySelectorAll('.sourceBtn').forEach(x=>x.classList.toggle('current',x.dataset.source===s))
+}
+function sync(){const query=$('query').value.trim().toLowerCase().split(/\s+/).filter(Boolean),s=$('supplier').value,b=$('brand').value,c=$('category').value,st=$('stock').value,r=$('recordType').value;const min=$('minPrice').value===''?null:Number($('minPrice').value),max=$('maxPrice').value===''?null:Number($('maxPrice').value);
+ filtered=items.filter(p=>{
+  if(r==='main'&&p.type==='variation'||r==='variants'&&p.type!=='variation')return false;
+  if(s&&p.source!==s||b&&!p.brands.includes(b)||c&&!p.categories.includes(c)||st&&p.stock!==st)return false;
+  if(min!==null&&(p.price==null||(p.max??p.price)<min)||max!==null&&(p.price==null||(p.min??p.price)>max))return false;
+  return query.every(t=>p.search.includes(t));
+ });
+ const sort=$('sort').value;const nm=(a,b)=>a.name.localeCompare(b.name,'en',{numeric:true})||a.source.localeCompare(b.source)||a.id-b.id;
+ filtered.sort((a,b)=>sort==='priceAsc'?(a.price??Infinity)-(b.price??Infinity)||nm(a,b):sort==='priceDesc'?(b.price??-Infinity)-(a.price??-Infinity)||nm(a,b):sort==='source'?a.source.localeCompare(b.source)||nm(a,b):sort==='rating'?b.rating-a.rating||nm(a,b):nm(a,b));
+ page=1;expanded.clear();render();
+}
+const sourceClass=s=>s==='Maple Pets'?'m':s==='Aqua Impex'?'i':'a';
+const stockClass=s=>s==='In stock'?'in':s==='Out of stock'?'out':s==='Backorder'?'back':'';
+function stockHtml(p){return '<span class="stock '+stockClass(p.stock)+'">'+esc(p.stock)+'</span>'}
+function tagList(list){return (list||[]).length?list.map(x=>'<span class="tag">'+esc(x)+'</span>').join(''):'<span class="muted">'+missing+'</span>'}
+function dl(fields){return '<dl>'+fields.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+text(v)+'</dd>').join('')+'</dl>'}
+function box(title,body,cls=''){return '<section class="dbox '+cls+'"><h3>'+esc(title)+'</h3>'+body+'</section>'}
+function rawTable(rows){return '<div class="detailtable_wrap"><table class="detailtable"><tbody>'+rows.map((r,i)=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function getDetail(p){
+ const v=byParent.get(key(p))||[],pa=p.type==='variation'?parents.get(p.source+'|'+p.parent):p;
+ const attrs=(p.attrs||[]).length?p.attrs:(pa?.attrs||[]);
+ const detail=box('Product identity',dl([['Record type',p.type],['Catalog ID',p.id],['Parent product ID',p.parent||null],['SKU',p.sku],['Variant',p.variant],['Brand(s)',p.brands.join(', ')],['Category(s)',p.categories.join(', ')],['Tags',p.tags.join(', ')],['Grouped product IDs',(p.grouped||[]).join(', ')]]));
+ const pricing=box('Price & availability',dl([['Currency',p.currency],['Current price',formatPrice(p)],['Regular price',p.regular!=null?money(p.regular):null],['Sale price field',p.sale!=null?money(p.sale):null],['On sale',yes(p.onSale)],['Availability',p.stock],['Seller stock detail',p.stockDetail],['Low-stock quantity',p.lowStock],['Purchasable flag',yes(p.purchasable)],['Sold individually',yes(p.soldIndividually)],['Rating',p.rating>0?p.rating+' / 5':null],['Review count',p.reviews],['Zero-price flag',p.price===0?'Verify with source':null]]));
+ const dimension=box('Physical information & attributes',dl([['Weight',p.weight],['Dimensions',p.dimensions],['Expiry / best before',pa?.expiry||pa?.specs?.find(x=>/expiry|best before/i.test(x))||null],['Feed-only variant',p.feedOnly?'Yes — absent from parent variation list':null]])+(attrs.length?'<div style="margin-top:12px">'+attrs.map(a=>'<div style="margin-bottom:6px"><strong>'+esc(a.name)+'</strong>'+(a.variant?' <span class="minor">(variant option)</span>':'')+'<div>'+tagList(a.values)+'</div></div>').join('')+'</div>':'<p class="minor">No additional attributes in feed.</p>'));
+ let content='';
+ if(pa?.specs?.length||pa?.tables?.length||pa?.measurements?.length||pa?.composition?.length){
+   let lines='';
+   if(pa.specs?.length)lines+='<p class="minor"><strong>Labeled specification facts</strong></p><ul class="facts-list">'+pa.specs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+   if(pa.tables?.length)lines+='<p class="minor"><strong>Published specification table(s)</strong></p>'+pa.tables.map(rawTable).join('');
+   if(pa.composition?.length)lines+='<p class="minor"><strong>Composition fields</strong></p><ul class="facts-list">'+pa.composition.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+   if(pa.measurements?.length)lines+='<p class="minor"><strong>Measurements mentioned in description</strong> (context and relevant model should be verified)</p><div class="measurements">'+tagList(pa.measurements)+'</div>';
+   content+=box('Extracted specification facts'+(p.type==='variation'?' • parent product':''),lines,'wide');
+ }
+ if(pa?.terms&&Object.keys(pa.terms).length){content+=box('Terms mentioned in source description',Object.entries(pa.terms).map(([k,vals])=>'<div style="margin:8px 0"><strong>'+esc(k)+'</strong><div>'+tagList(vals)+'</div></div>').join('')+'<p class="minor">Keyword matches are not independent compatibility or usage guarantees.</p>')}
+ if(!content)content=box('Description details','<p class="minor">No labeled numeric or technical facts extracted. The original description, where available, is on the source page.</p>','wide');
+ const imgs=(p.images?.length?p.images:pa?.images)||[];
+ const pic=box('Source images',imgs.length?'<div class="image-list">'+imgs.map((x,i)=>'<a href="'+url(x)+'" target="_blank" rel="noopener noreferrer">Image '+(i+1)+'</a>').join('')+'</div>':'<p class="minor">'+missing+'</p>');
+ const variant=v.length?box('Individual variants · '+v.length,'<div class="detailtable_wrap"><table class="detailtable"><thead><tr><th>Variant</th><th>SKU / ID</th><th>Price</th><th>Regular</th><th>Stock status</th><th>Source</th></tr></thead><tbody>'+v.slice().sort((a,b)=>a.variant.localeCompare(b.variant,'en',{numeric:true})).map(x=>'<tr><td>'+text(x.variant)+(x.feedOnly?' <span class="tag">Feed-only</span>':'')+'</td><td>'+text(x.sku)+'<div class="minor">ID '+x.id+'</div></td><td>'+esc(formatPrice(x))+'</td><td>'+esc(money(x.regular))+'</td><td>'+stockHtml(x)+'</td><td><a href="'+url(x.url)+'" target="_blank" rel="noopener noreferrer">Source</a></td></tr>').join('')+'</tbody></table></div>','full'):'';
+ const parentLink=p.type==='variation'&&pa?'<a href="'+url(pa.url)+'" target="_blank" rel="noopener noreferrer">Parent product source ↗</a> · ':'';
+ return '<div class="dhead"><strong>'+esc(p.name)+(p.variant?' — '+esc(p.variant):'')+'</strong><div>'+parentLink+'<a href="'+url(p.url)+'" target="_blank" rel="noopener noreferrer">Original product page ↗</a></div></div><div class="dgrid">'+detail+pricing+dimension+content+pic+variant+'</div>'+(pa?.expiryNote?'<p class="minor">'+esc(pa.expiryNote)+'</p>':'');
+}
+function render(){
+ const per=Number($('pageSize').value),pages=Math.max(1,Math.ceil(filtered.length/per));page=Math.min(pages,Math.max(1,page));const start=(page-1)*per,end=Math.min(filtered.length,start+per);
+ $('resultCount').textContent=filtered.length?nfmt.format(filtered.length)+' matching records · showing '+nfmt.format(start+1)+'–'+nfmt.format(end):'No matching records';
+ let variants=filtered.filter(p=>p.type==='variation').length;
+ $('filterNote').textContent=nfmt.format(filtered.length-variants)+' main products · '+nfmt.format(variants)+' variants in current result';
+ document.querySelectorAll('.page-label').forEach(x=>x.textContent='Page '+page+' of '+pages);
+ document.querySelectorAll('[data-page=prev]').forEach(x=>x.disabled=page<=1);
+ document.querySelectorAll('[data-page=next]').forEach(x=>x.disabled=page>=pages);
+ const rows=filtered.slice(start,end);
+ if(!rows.length){$('rows').innerHTML='<tr><td colspan="7" class="empty">No products match these filters. Reset filters or try another search.</td></tr>';return}
+ $('rows').innerHTML=rows.map(p=>{
+  const k=key(p),v=byParent.get(k)||[],name= '<span class="product-name">'+esc(p.name)+'</span>'+(p.variant?'<div class="meta">'+esc(p.variant)+'</div>':'')+'<div class="meta">'+(p.brands.length?esc(p.brands.join(' · ')):'Brand not provided')+(v.length?' · '+v.length+' variants':p.type==='variation'?' · Individual variant':'')+'</div>';
+  const current='<span class="price">'+esc(formatPrice(p))+'</span>'+(p.regular!=null&&p.regular!==p.price?'<div class="reg">Regular: <span class="strike">'+esc(money(p.regular))+'</span></div>':'')+(p.onSale?'<div class="sale">On sale</div>':'')+(p.price===0?'<div class="minor">Reported zero; verify</div>':'');
+  const cat=p.categories.slice(0,3).map(x=>esc(x)).join(', ')+(p.categories.length>3?' +'+(p.categories.length-3)+' more':'');
+  const open=expanded.has(k);
+  return '<tr class="product"><td>'+name+'</td><td><span class="supplier '+sourceClass(p.source)+'">'+esc(p.source)+'</span></td><td>'+current+'</td><td>'+stockHtml(p)+'</td><td><span class="sku">'+text(p.sku)+'</span><span class="minor">ID '+p.id+'</span></td><td><span class="minor">'+(cat||missing)+'</span></td><td><button class="details-btn" data-id="'+esc(k)+'" aria-expanded="'+open+'">'+(open?'Close −':'Details +')+'</button><div class="meta"><a href="'+url(p.url)+'" target="_blank" rel="noopener noreferrer">Source ↗</a></div></td></tr>'+(open?'<tr class="detail-row"><td colspan="7">'+getDetail(p)+'</td></tr>':'');
+ }).join('');
+}
+function csvQuote(x){if(x===null||x===undefined)return '""';let s=typeof x==='object'?JSON.stringify(x):String(x);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function exportCSV(records,name){
+ const headers=['supplier','product_id','parent_id','record_type','product_name','variant','sku','brand','categories','tags','current_price_INR','regular_price_INR','sale_price_INR','range_min_INR','range_max_INR','currency','on_sale','stock_status','seller_stock_detail','low_stock_quantity','purchasable','sold_individually','average_rating','review_count','weight','dimensions','attributes','variant_ids','source_image_urls','specification_facts','technical_tables','mentioned_measurements','composition','description_terms','expiry','feed_only_variant','source_url'];
+ const body=records.map(p=>[p.source,p.id,p.parent||'',p.type,p.name,p.variant,p.sku,p.brands.join(' | '),p.categories.join(' | '),p.tags.join(' | '),p.price,p.regular,p.sale,p.min,p.max,p.currency,p.onSale,p.stock,p.stockDetail,p.lowStock,p.purchasable,p.soldIndividually,p.rating,p.reviews,p.weight,p.dimensions,p.attrs,p.variations,p.images,p.specs,p.tables,p.measurements,p.composition,p.terms,p.expiry||p.specs?.find(x=>/expiry|best before/i.test(x)),p.feedOnly,p.url].map(csvQuote).join(',')).join('\r\n');
+ const blob=new Blob(['\uFEFF'+headers.join(',')+'\r\n'+body],{type:'text/csv;charset=utf-8;'});
+ const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+}
+$('rows').addEventListener('click',e=>{const button=e.target.closest('button[data-id]');if(!button)return;let k=button.dataset.id;if(expanded.has(k))expanded.delete(k);else expanded.add(k);render();});
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{page+=b.dataset.page==='next'?1:-1;expanded.clear();render();document.querySelector('.row-info').scrollIntoView({block:'nearest'});}));
+$('supplier').addEventListener('change',()=>{populate();sync()});
+for(const id of ['category','brand','stock','recordType','sort','pageSize'])$(id).addEventListener('change',sync);
+for(const id of ['query','minPrice','maxPrice'])$(id).addEventListener('input',sync);
+document.querySelectorAll('.sourceBtn').forEach(b=>b.addEventListener('click',()=>{$('supplier').value=b.dataset.source;$('category').value='';$('brand').value='';populate();sync()}));
+$('reset').addEventListener('click',()=>{for(const id of ['query','supplier','category','brand','stock','minPrice','maxPrice'])$(id).value='';$('recordType').value='main';$('sort').value='name';$('pageSize').value='50';populate();sync()});
+$('exportFiltered').addEventListener('click',()=>exportCSV(filtered,'Petsgool_Supplier_Filtered_2026-12-26.csv'));
+$('exportAll').addEventListener('click',()=>exportCSV(items,'Petsgool_Supplier_All_Records_2026-12-26.csv'));
+populate();sync();
+})();
+</script>
+</body>
+</html>
