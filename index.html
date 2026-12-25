@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shopify Product Review Report</title><style>
 :root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#202223;background:#f6f6f7}body{margin:0}.wrap{max-width:1500px;margin:auto;padding:12px}.head{background:#fff;border:1px solid #ddd;border-radius:12px;padding:24px;margin-bottom:18px}.head h1{margin:0 0 6px;font-size:28px}.muted{color:#6d7175;font-size:12px;margin-top:4px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}input,select,button{font:inherit;padding:9px 11px;border:1px solid #c9cccf;border-radius:7px;background:#fff}button{cursor:pointer}.summary{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}.stat{background:#fff;border:1px solid #ddd;border-radius:9px;padding:12px 16px}.stat b{font-size:20px;display:block}.table-wrap{background:#fff;border:1px solid #ddd;border-radius:12px;overflow:auto}table{border-collapse:collapse;width:100%;min-width:1410px}th,td{padding:10px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:middle}th{position:sticky;top:0;background:#f1f2f3;z-index:1}td img{width:58px;height:58px;object-fit:contain;border-radius:6px;background:#fafafa}.badge{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px;font-weight:600;text-transform:capitalize}.active{background:#dff7e8;color:#137333}.draft{background:#fff1cc;color:#8a6116}.archived{background:#fbe4e6;color:#b42318}.hidden{display:none!important}a{color:#005bd3;text-decoration:none}a:hover{text-decoration:underline}.pager{display:flex;align-items:center;gap:10px;justify-content:center;margin:16px 0}@media print{.controls,.pager{display:none}.wrap{padding:0}.head{border:0}}
-noscript{display:block;padding:12px;color:#754900}noscript~.controls{display:none}.assignment{display:block;width:215px;font-size:13px;color:#135c51}.assignment:focus{outline:2px solid #267668}button.stat{color:#23433b;min-width:100px}
+noscript{display:block;padding:12px;color:#754900}#notice{margin:10px 0;padding:9px 12px;border-radius:7px;background:#e8f3ee;color:#205b44;font-size:13px}#notice[data-error="true"]{background:#fff2d3;color:#754900}.assignment{display:block;width:215px;font-size:13px;color:#135c51}.assignment:focus{outline:2px solid #267668}button.stat{color:#23433b;min-width:100px}
   button.stat:hover{border-color:#267668}
   button.stat[aria-pressed="true"]{background:#e1f4ec;border-color:#267668;box-shadow:inset 0 -3px #267668}
   .summary{align-items:stretch}
@@ -15,10 +15,10 @@ noscript{display:block;padding:12px;color:#754900}noscript~.controls{display:non
   @media(max-width:680px){.search-bar{flex-wrap:wrap;gap:8px}.search-bar input{flex-basis:100%}
     .wrap{padding:10px}.table-wrap{scroll-margin-top:155px}}
   @media print{.search-bar{display:none}}
-  .table-wrap{max-height:65vh}.head{padding:14px}</style></head><body><div class="wrap"><section class="head"><h1>Shopify Product Review Report</h1><div class="muted">Generated 12/25/2026, 8:41:48 PM · 4431 products · Review only · Export your action list before closing. Choices are local to this browser.</div><noscript>Enable JavaScript to view the report.</noscript><div class="controls"><select aria-label="Shopify status" id="status" onchange="apply()"><option value="">All Shopify statuses</option><option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option></select><select id="actionFilter" aria-label="Planned action" onchange="apply()">
+  .table-wrap{max-height:65vh}.head{padding:14px}</style></head><body><div class="wrap"><section class="head"><h1>Shopify Product Review Report</h1><div class="muted">Generated 12/25/2026, 8:41:48 PM · 4431 products · Review only · Changes auto-save on this browser. Online sync is not yet connected.</div><noscript>Enable JavaScript to view the report.</noscript><div class="controls"><select aria-label="Shopify status" id="status" onchange="apply()"><option value="">All Shopify statuses</option><option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option></select><select id="actionFilter" aria-label="Planned action" onchange="apply()">
     <option value="">All planned actions</option><option>No action</option><option>Keep</option>
     <option>Enable</option><option>Disable / Hide</option><option>Delete</option>
-  </select><select id="category" onchange="apply()"><option value="">All current categories</option></select><select id="pageSize" onchange="apply()"><option>50</option><option selected>100</option><option>250</option></select><button onclick="toggleChecked()">Hide checked</button><button onclick="showAll()">Show all</button><button onclick="exportActions()">Export action list</button><button onclick="window.print()">Print</button></div></section><div class="muted">Choose a new category to see its subcategories. The category filter uses the current catalog.</div><div id="notice" role="status"></div><div class="summary"><div class="stat"><b id="shown">4431</b>Shown</div><button class="stat" data-filter-status="" aria-pressed="true"><b>4431</b>Total products</button><button class="stat" data-filter-status="active" aria-pressed="false"><b>1806</b>Active</button><button class="stat" data-filter-status="draft" aria-pressed="false"><b>2625</b>Draft</button><button class="stat" data-filter-status="archived" aria-pressed="false"><b>0</b>Archived</button></div><div class="search-bar" role="search">
+  </select><select id="category" onchange="apply()"><option value="">All current categories</option></select><select id="pageSize" onchange="apply()"><option>50</option><option selected>100</option><option>250</option></select><button onclick="toggleChecked()">Hide checked</button><button onclick="showAll()">Show all</button><button onclick="persistReview()">Save changes</button><button onclick="exportActions()">Export action list</button><button onclick="exportBackup()">Back up saved values</button><button onclick="element('importBackup').click()">Restore backup</button><input id="importBackup" type="file" accept=".json,application/json" hidden><button onclick="window.print()">Print</button></div></section><div class="muted">Choose a new category to see its subcategories. The category filter uses the current catalog.</div><div id="notice" role="status"></div><div class="summary"><div class="stat"><b id="shown">4431</b>Shown</div><button class="stat" data-filter-status="" aria-pressed="true"><b>4431</b>Total products</button><button class="stat" data-filter-status="active" aria-pressed="false"><b>1806</b>Active</button><button class="stat" data-filter-status="draft" aria-pressed="false"><b>2625</b>Draft</button><button class="stat" data-filter-status="archived" aria-pressed="false"><b>0</b>Archived</button></div><div class="search-bar" role="search">
     <label for="q">Search products</label>
     <input type="search" id="q" placeholder="Name, vendor, category or product ID" autocomplete="off">
     <button id="clearSearch" type="button">Clear search</button>
@@ -38,11 +38,33 @@ const products = JSON.parse(element('catalog').textContent).map(([id,title,statu
 
 const key = 'petsgool-sites-review-v1';
 let saved = Object.create(null);
-const notice = 'Browser storage unavailable. Export your action list before closing.';
+const notice = 'Browser storage unavailable. Your changes are in this tab only. Back up saved values before closing.';
+function setNotice(message,error=false) {
+  element('notice').textContent=message;
+  element('notice').dataset.error=String(error);
+}
+function storedReview() {
+  const value=JSON.parse(localStorage.getItem(key)||'{}');
+  if (!value || typeof value!=='object' || Array.isArray(value)) throw new Error('Invalid stored review');
+  return value;
+}
+function persistReview(productId) {
+  try {
+    const disk=storedReview();
+    if (productId) saved=Object.assign(Object.create(null),disk,{[productId]:saved[productId]});
+    localStorage.setItem(key,JSON.stringify(saved));
+    setNotice('Saved on this browser · '+Object.keys(saved).length+' product record(s) · '+new Date().toLocaleTimeString());
+    return true;
+  } catch {
+    setNotice(notice,true);
+    return false;
+  }
+}
 try {
-  saved = Object.assign(saved, JSON.parse(localStorage.getItem(key) || '{}'));
+  saved = Object.assign(saved,storedReview());
+  setNotice('Ready · '+Object.keys(saved).length+' saved product record(s) on this browser. Back up your values to move them to another device.');
 } catch {
-  element('notice').textContent = notice;
+  setNotice(notice,true);
 }
 const labels = new Map();
 const aliases = {
@@ -221,11 +243,7 @@ function render() {
     const save = () => {
       saved[product.id] = {checked:box.checked,action:choice.value,category:assignment.value,
         subcategory:subcategory.value};
-      try {
-        localStorage.setItem(key,JSON.stringify(saved));
-      } catch {
-        element('notice').textContent = notice;
-      }
+      persistReview(product.id);
       if (hideChecked && box.checked) apply(false);
     };
     box.onchange = save;
@@ -281,14 +299,14 @@ function showAll() {
   apply();
 }
 function exportActions() {
-  const rows = [['Product','Current category / type','New category','Subcategory','Current status','Planned action','Shopify admin link']];
+  const rows = [['Product ID','Product','Current category / type','New category','Subcategory','Current status','Reviewed','Planned action','Shopify admin link']];
   for (const p of products) {
-    const {action,category,subcategory} = decision(p);
-    if (action || category || subcategory) rows.push([p.title,p.category,category || 'No change',
-      subcategory || 'No change',p.status.toUpperCase(),action,
+    const {action,category,subcategory,checked} = decision(p);
+    if (checked || action || category || subcategory) rows.push([p.id,p.title,p.category,category || 'No change',
+      subcategory || 'No change',p.status.toUpperCase(),checked?'Yes':'No',action||'',
       'https://admin.shopify.com/store/petsgool-india/products/'+p.id]);
   }
-  const quote = value => '"' + value.replaceAll('"','""') + '"';
+  const quote = value => '"' + String(value??'').replaceAll('"','""') + '"';
   const csv = rows.map(row=>row.map(quote).join(',')).join('\r\n');
   const link = document.createElement('a');
   link.href = URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
@@ -296,6 +314,41 @@ function exportActions() {
   link.click();
   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
 }
+function exportBackup() {
+  const data=JSON.stringify({format:'petsgool-review-v1',saved},null,2);
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url; link.download='petsgool-review-backup.json'; link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+element('importBackup').onchange=async event=>{
+  const file=event.target.files[0];
+  if (!file) return;
+  try {
+    const data=JSON.parse(await file.text());
+    if (data.format!=='petsgool-review-v1' || !data.saved || typeof data.saved!=='object' || Array.isArray(data.saved)) throw new Error('Invalid backup');
+    const productIds=new Set(products.map(p=>p.id));
+    let count=0;
+    for (const [id,value] of Object.entries(data.saved)) {
+      if (!productIds.has(id) || !value || typeof value!=='object') continue;
+      saved[id]={checked:value.checked===true,category:typeof value.category==='string'?value.category:'',subcategory:typeof value.subcategory==='string'?value.subcategory:'',action:['Keep','Enable','Disable / Hide','Delete'].includes(value.action)?value.action:''};
+      count++;
+    }
+    const ok=persistReview();
+    apply(false);
+    setNotice(ok?'Restored '+count+' product record(s) and saved on this browser.':'Restored '+count+' record(s) in this tab only. Back up before closing.',!ok);
+  } catch {
+    setNotice('Could not restore this backup. Choose a Petsgool review backup JSON file.',true);
+  } finally { event.target.value=''; }
+};
+window.addEventListener('storage',event=>{
+  if (event.key!==key) return;
+  try {
+    saved=Object.assign(Object.create(null),storedReview());
+    apply(false);
+    setNotice('Updated from another tab · '+Object.keys(saved).length+' saved product record(s).');
+  } catch { setNotice(notice,true); }
+});
 for (const product of products) {
   const content = product.html.replace(/<[^>]+>/g,' ').replaceAll('&amp;','&');
   product.search = (product.title+' '+product.id+' '+product.category+' '+content).toLowerCase();
