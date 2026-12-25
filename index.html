@@ -31,7 +31,7 @@ noscript{display:block;padding:12px;color:#754900}#notice{margin:10px 0;padding:
 .login-card button:disabled{opacity:.65;cursor:wait}
 #loginState{margin:16px 0 0;color:#576a60;font-size:13px;line-height:1.5;min-height:20px}
 @media print{#loginView{display:none!important}}
-</style></head><body><main id="loginView" class="login-view"><section class="login-card" aria-labelledby="loginTitle"><div class="login-brand"><span class="login-mark" aria-hidden="true">P</span>Petsgool</div><h1 id="loginTitle">Admin sign in</h1><p>Sign in to access the product review dashboard.</p><form id="cloudLogin"><label for="cloudUsername">Username<input id="cloudUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="admin"></label><label for="cloudPassword">Password<input id="cloudPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label><button type="submit">Sign in</button></form><div id="loginState" role="status" aria-live="polite">Connecting securely…</div><noscript>JavaScript is required to sign in.</noscript></section></main><div class="wrap" id="reviewApp" hidden><section class="head"><h1>Shopify Product Review Report</h1><div class="muted">Generated 12/25/2026, 8:41:48 PM · 4431 products · Review only · Sign in to save your decisions online and use the same account on any device.</div><noscript>Enable JavaScript to view the report.</noscript><section class="cloud-panel" aria-label="Online review saving"><div id="cloudActions" class="cloud-actions" hidden><strong id="cloudAccount"></strong><button class="primary" id="cloudSync" type="button">Sync now</button><button id="cloudImportLocal" type="button">Import old browser choices</button><button id="cloudLogout" type="button">Sign out</button></div><div id="cloudState" role="status" aria-live="polite">Connecting to online storage…</div></section><div class="controls"><select aria-label="Shopify status" id="status" onchange="apply()"><option value="">All Shopify statuses</option><option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option></select><select id="actionFilter" aria-label="Planned action" onchange="apply()">
+</style></head><body><main id="loginView" class="login-view"><section class="login-card" aria-labelledby="loginTitle"><div class="login-brand"><span class="login-mark" aria-hidden="true">P</span>Petsgool</div><h1 id="loginTitle">Admin sign in</h1><p>Sign in to access the product review dashboard.</p><form id="cloudLogin"><label for="cloudUsername">Username<input id="cloudUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="admin"></label><label for="cloudPassword">Password<input id="cloudPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label><button type="submit">Sign in</button></form><div id="loginState" role="status" aria-live="polite">Connecting securely…</div><noscript>JavaScript is required to sign in.</noscript></section></main><div class="wrap" id="reviewApp" hidden><section class="head"><h1>Shopify Product Review Report</h1><div class="muted">Generated 12/25/2026, 8:41:48 PM · 4431 products · Review only · Automatic saving every 2 seconds while signed in · use the same account on any device.</div><noscript>Enable JavaScript to view the report.</noscript><section class="cloud-panel" aria-label="Online review saving"><div id="cloudActions" class="cloud-actions" hidden><strong id="cloudAccount"></strong><button class="primary" id="cloudSync" type="button">Sync now</button><button id="cloudImportLocal" type="button">Import old browser choices</button><button id="cloudLogout" type="button">Sign out</button></div><div id="cloudState" role="status" aria-live="polite">Connecting to online storage…</div></section><div class="controls"><select aria-label="Shopify status" id="status" onchange="apply()"><option value="">All Shopify statuses</option><option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option></select><select id="actionFilter" aria-label="Planned action" onchange="apply()">
     <option value="">All planned actions</option><option>No action</option><option>Keep</option>
     <option>Enable</option><option>Disable / Hide</option><option>Delete</option>
   </select><select id="category" onchange="apply()"><option value="">All current categories</option></select><select id="pageSize" onchange="apply()"><option>50</option><option selected>100</option><option>250</option></select><button onclick="toggleChecked()">Hide checked</button><button onclick="showAll()">Show all</button><button onclick="persistReview()">Save changes</button><button onclick="exportActions()">Export action list</button><button onclick="exportBackup()">Back up saved values</button><button onclick="element('importBackup').click()">Restore backup</button><input id="importBackup" type="file" accept=".json,application/json" hidden><button onclick="window.print()">Print</button></div></section><div class="muted">Choose a new category to see its subcategories. The category filter uses the current catalog.</div><div id="notice" role="status"></div><div class="summary"><div class="stat"><b id="shown">4431</b>Shown</div><button class="stat" data-filter-status="" aria-pressed="true"><b>4431</b>Total products</button><button class="stat" data-filter-status="active" aria-pressed="false"><b>1806</b>Active</button><button class="stat" data-filter-status="draft" aria-pressed="false"><b>2625</b>Draft</button><button class="stat" data-filter-status="archived" aria-pressed="false"><b>0</b>Archived</button></div><div class="search-bar" role="search">
@@ -56,7 +56,7 @@ const makeProduct=([id,title,status,category,image,vendor,price,stock])=>{
 const key = 'petsgool-sites-review-v1';
 let saved = Object.create(null);
 const notice = 'Browser storage unavailable. Your changes are in this tab only. Back up saved values before closing.';
-let cloudUser=null,cloudEpoch=0,cloudPending=Object.create(null),cloudBusy=false,cloudTimer,cloudLoaded=false;
+let cloudUser=null,cloudEpoch=0,cloudPending=Object.create(null),cloudBusy=false,cloudLoaded=false;
 let db=null;
 function setNotice(message,error=false) {
   element('notice').textContent=message;
@@ -414,14 +414,17 @@ function queueCloud(ids){
   if(!cloudUser)return;
   for(const id of ids)if(productIds.has(id))cloudPending[id]=cleanDecision(saved[id]);
   const durable=cacheCloud();
-  cloudMessage('Saving '+Object.keys(cloudPending).length+' change(s)…'+(durable?'':' Browser storage is unavailable; do not close this tab.'));
-  clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,250);
+  cloudMessage('Autosave pending · '+Object.keys(cloudPending).length+' change(s) · next save within 2 seconds.'+(durable?'':' Browser storage unavailable; keep this tab open.'));
+}
+const AUTO_SAVE_INTERVAL_MS=2000;
+function autoSaveTick(){
+  if(!db||!cloudUser||cloudBusy||!Object.keys(cloudPending).length||navigator.onLine===false)return;
+  return syncCloud();
 }
 async function syncCloud(){
   if(!db||!cloudUser||cloudBusy)return;
   cloudBusy=true;const epoch=cloudEpoch,uid=cloudUser.id;
   const stillHere=()=>cloudUser?.id===uid&&cloudEpoch===epoch;
-  let success=false;
   try{
     cloudMessage('Syncing with Supabase…');
     const pending=Object.entries(cloudPending);
@@ -444,16 +447,14 @@ async function syncCloud(){
     }
     saved=Object.assign(Object.create(null),remote,cloudPending);
     cloudLoaded=true;cacheCloud();apply(false);
-    success=true;
     const remaining=Object.keys(cloudPending).length;
-    cloudMessage(remaining?'Still saving '+remaining+' change(s)…':'All changes saved online · '+Object.keys(saved).length+' product record(s) · '+new Date().toLocaleTimeString());
+    cloudMessage(remaining?'Autosave pending · '+remaining+' change(s)':'Autosave on (2 sec) · All changes saved online · '+Object.keys(saved).length+' product record(s) · '+new Date().toLocaleTimeString());
     setNotice(remaining?'Online sync pending.':'Synced to your account. Open the same website on another device and sign in.');
   }catch(error){
-    if(stillHere()){cacheCloud();cloudMessage('Online sync failed: '+(error.message||'Check your connection')+'. Your pending changes remain on this device. Press Sync now to retry.',true);}
+    if(stillHere()){cacheCloud();cloudMessage('Online sync failed: '+(error.message||'Check your connection')+'. Your pending changes remain on this device. Autosave retries every 2 seconds when connected; Sync now also retries.',true);}
   }finally{
     if(stillHere()){
       cloudBusy=false;
-      if(success&&Object.keys(cloudPending).length){clearTimeout(cloudTimer);cloudTimer=setTimeout(syncCloud,250);}
     }
   }
 }
@@ -461,7 +462,7 @@ async function syncCloud(){
 const ADMIN_EMAIL='admin@petsgool.com';
 let authRequest=0;
 function lockReport(){
-  clearTimeout(cloudTimer);cloudEpoch++;cloudBusy=false;cloudLoaded=false;
+  cloudEpoch++;cloudBusy=false;cloudLoaded=false;
   cloudUser=null;cloudPending=Object.create(null);saved=Object.create(null);
   products=[];filtered=[];productIds.clear();labels.clear();element('rows').replaceChildren();
   element('reviewApp').hidden=true;element('loginView').hidden=false;element('cloudActions').hidden=true;
@@ -489,7 +490,7 @@ async function setCloudSession(session){
     if(!catalog.length)throw Error('The protected catalogue could not be loaded. Contact the administrator.');
     products=catalog.map(row=>makeProduct(row.product));productIds.clear();for(const p of products)productIds.add(p.id);
     rebuildCategories();buildSearch();
-    clearTimeout(cloudTimer);cloudEpoch++;cloudBusy=false;cloudLoaded=false;
+    cloudEpoch++;cloudBusy=false;cloudLoaded=false;
     cloudUser=user;saved=loadMap(cloudStoreKey('cache'));cloudPending=loadMap(cloudStoreKey('pending'));
     Object.assign(saved,cloudPending);page=1;hideChecked=false;apply();
     element('cloudAccount').textContent='admin';element('cloudActions').hidden=false;
@@ -547,6 +548,7 @@ async function initCloud(){
     await setCloudSession(data.session);
   }catch(error){lockReport();cloudMessage('Online connection unavailable. Reload to retry. '+error.message,true);}
 }
+setInterval(autoSaveTick,AUTO_SAVE_INTERVAL_MS);
 initCloud();
 
 </script></body></html>
