@@ -31,7 +31,18 @@ noscript{display:block;padding:12px;color:#754900}#notice{margin:10px 0;padding:
 .login-card button:disabled{opacity:.65;cursor:wait}
 #loginState{margin:16px 0 0;color:#576a60;font-size:13px;line-height:1.5;min-height:20px}
 @media print{#loginView{display:none!important}}
-</style></head><body><main id="loginView" class="login-view"><section class="login-card" aria-labelledby="loginTitle"><div class="login-brand"><span class="login-mark" aria-hidden="true">P</span>Petsgool</div><h1 id="loginTitle">Admin sign in</h1><p>Sign in to access the product review dashboard.</p><form id="cloudLogin"><label for="cloudUsername">Username<input id="cloudUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="admin"></label><label for="cloudPassword">Password<input id="cloudPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label><button type="submit">Sign in</button></form><div id="loginState" role="status" aria-live="polite">Connecting securely…</div><noscript>JavaScript is required to sign in.</noscript></section></main><div class="wrap" id="reviewApp" hidden><section class="head"><h1>Shopify Product Review Report</h1><div class="muted">Generated 12/25/2026, 8:41:48 PM · 4431 products · Review only · Automatic saving every 2 seconds while signed in · use the same account on any device.</div><noscript>Enable JavaScript to view the report.</noscript><section class="cloud-panel" aria-label="Online review saving"><div id="cloudActions" class="cloud-actions" hidden><strong id="cloudAccount"></strong><button class="primary" id="cloudSync" type="button">Sync now</button><button id="cloudImportLocal" type="button">Import old browser choices</button><button id="cloudLogout" type="button">Sign out</button></div><div id="cloudState" role="status" aria-live="polite">Connecting to online storage…</div></section><div class="controls"><select aria-label="Shopify status" id="status" onchange="apply()"><option value="">All Shopify statuses</option><option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option></select><select id="actionFilter" aria-label="Planned action" onchange="apply()">
+
+.review-tabs{display:flex;gap:6px;padding:4px;background:#e8f0eb;border:1px solid #c8d9cf;border-radius:10px;margin:0 0 12px;flex-wrap:wrap}
+.review-tabs button{border-color:transparent;background:none;padding:10px 15px;color:#426354;font-size:14px;font-weight:600}
+.review-tabs button[aria-selected="true"]{background:#fff;color:#176b52;box-shadow:0 1px 5px #193b2a18;border-color:#c8d9cf}
+.review-tabs button:focus-visible{outline:2px solid #176b52;outline-offset:2px}
+.review-tab-count{display:inline-block;background:#fce8e5;color:#ab291e;font-size:11px;padding:2px 7px;border-radius:12px;margin-left:5px}
+#reviewPanel[hidden],#stockPanel[hidden]{display:none!important}
+.stock-tab-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#52665b;font-size:13px;padding:2px 8px 10px;flex-wrap:wrap}
+.stock-tab-top a{font-weight:600;color:#176b52}
+.stock-frame{display:block;border:1px solid #d6e3dc;background:#f5f7f6;width:100%;height:calc(100dvh - 110px);min-height:640px;border-radius:12px}
+@media print{.review-tabs,.stock-tab-top{display:none!important}}
+</style></head><body><main id="loginView" class="login-view"><section class="login-card" aria-labelledby="loginTitle"><div class="login-brand"><span class="login-mark" aria-hidden="true">P</span>Petsgool</div><h1 id="loginTitle">Admin sign in</h1><p>Sign in to access the product review dashboard.</p><form id="cloudLogin"><label for="cloudUsername">Username<input id="cloudUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="admin"></label><label for="cloudPassword">Password<input id="cloudPassword" name="password" type="password" autocomplete="current-password" required placeholder="Enter password"></label><button type="submit">Sign in</button></form><div id="loginState" role="status" aria-live="polite">Connecting securely…</div><noscript>JavaScript is required to sign in.</noscript></section></main><div class="wrap" id="reviewApp" hidden><nav class="review-tabs" role="tablist" aria-label="Petsgool review reports"><button type="button" id="productReviewTab" role="tab" aria-selected="true" aria-controls="reviewPanel" tabindex="0">Product review</button><button type="button" id="outOfStockTab" role="tab" aria-selected="false" aria-controls="stockPanel" tabindex="-1">Out of stock <span class="review-tab-count">330</span></button></nav><section id="reviewPanel" role="tabpanel" aria-labelledby="productReviewTab"><section class="head"><h1>Shopify Product Review Report</h1><div class="muted">Generated 12/25/2026, 8:41:48 PM · 4431 products · Review only · Automatic saving every 2 seconds while signed in · use the same account on any device.</div><noscript>Enable JavaScript to view the report.</noscript><section class="cloud-panel" aria-label="Online review saving"><div id="cloudActions" class="cloud-actions" hidden><strong id="cloudAccount"></strong><button class="primary" id="cloudSync" type="button">Sync now</button><button id="cloudImportLocal" type="button">Import old browser choices</button><button id="cloudLogout" type="button">Sign out</button></div><div id="cloudState" role="status" aria-live="polite">Connecting to online storage…</div></section><div class="controls"><select aria-label="Shopify status" id="status" onchange="apply()"><option value="">All Shopify statuses</option><option value="active">Active</option><option value="draft">Draft</option><option value="archived">Archived</option></select><select id="actionFilter" aria-label="Planned action" onchange="apply()">
     <option value="">All planned actions</option><option>No action</option><option>Keep</option>
     <option>Enable</option><option>Disable / Hide</option><option>Delete</option>
   </select><select id="category" onchange="apply()"><option value="">All current categories</option></select><select id="pageSize" onchange="apply()"><option>50</option><option selected>100</option><option>250</option></select><button onclick="toggleChecked()">Hide checked</button><button onclick="showAll()">Show all</button><button onclick="persistReview()">Save changes</button><button onclick="exportActions()">Export action list</button><button onclick="exportBackup()">Back up saved values</button><button onclick="element('importBackup').click()">Restore backup</button><input id="importBackup" type="file" accept=".json,application/json" hidden><button onclick="window.print()">Print</button></div></section><div class="muted">Choose a new category to see its subcategories. The category filter uses the current catalog.</div><div id="notice" role="status"></div><div class="summary"><div class="stat"><b id="shown">4431</b>Shown</div><button class="stat" data-filter-status="" aria-pressed="true"><b>4431</b>Total products</button><button class="stat" data-filter-status="active" aria-pressed="false"><b>1806</b>Active</button><button class="stat" data-filter-status="draft" aria-pressed="false"><b>2625</b>Draft</button><button class="stat" data-filter-status="archived" aria-pressed="false"><b>0</b>Archived</button></div><div class="search-bar" role="search">
@@ -39,7 +50,28 @@ noscript{display:block;padding:12px;color:#754900}#notice{margin:10px 0;padding:
     <input type="search" id="q" placeholder="Name, vendor, category or product ID" autocomplete="off">
     <button id="clearSearch" type="button">Clear search</button>
     <span id="matches" role="status"></span>
-  </div><div class="table-wrap"><table id="products"><thead><tr><th>Review</th><th>Image</th><th>Product</th><th>Current category / type</th><th>New category</th><th>Subcategory</th><th>Status</th><th>Price</th><th>Inventory</th><th>Planned action</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button onclick="move(-1)">Previous</button><span id="pageLabel">First 100 products</span><button onclick="move(1)">Next</button></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script>const element = id => document.getElementById(id);
+  </div><div class="table-wrap"><table id="products"><thead><tr><th>Review</th><th>Image</th><th>Product</th><th>Current category / type</th><th>New category</th><th>Subcategory</th><th>Status</th><th>Price</th><th>Inventory</th><th>Planned action</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pager"><button onclick="move(-1)">Previous</button><span id="pageLabel">First 100 products</span><button onclick="move(1)">Next</button></div></section><section id="stockPanel" role="tabpanel" aria-labelledby="outOfStockTab" hidden><div class="stock-tab-top"><span>Current Online Store stock snapshot</span><a href="out-of-stock.html" target="_blank" rel="noopener noreferrer">Open report separately</a></div><iframe id="stockFrame" class="stock-frame" title="Out-of-stock and sold-out products" loading="lazy" referrerpolicy="no-referrer"></iframe></section></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script>const element = id => document.getElementById(id);
+
+function setReviewTab(which,focus=false){
+  const stock=which==='stock';
+  const reviewTab=element('productReviewTab'),stockTab=element('outOfStockTab');
+  element('reviewPanel').hidden=stock;element('stockPanel').hidden=!stock;
+  reviewTab.setAttribute('aria-selected',String(!stock));stockTab.setAttribute('aria-selected',String(stock));
+  reviewTab.tabIndex=stock?-1:0;stockTab.tabIndex=stock?0:-1;
+  if(stock&&!element('stockFrame').hasAttribute('src'))element('stockFrame').src='out-of-stock.html';
+  if(focus)(stock?stockTab:reviewTab).focus();
+}
+element('productReviewTab').addEventListener('click',()=>setReviewTab('review'));
+element('outOfStockTab').addEventListener('click',()=>setReviewTab('stock'));
+for(const tab of [element('productReviewTab'),element('outOfStockTab')]){
+  tab.addEventListener('keydown',event=>{
+    if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){
+      event.preventDefault();
+      setReviewTab(event.key==='Home'?'review':event.key==='End'?'stock':tab.id==='productReviewTab'?'stock':'review',true);
+    }
+  });
+}
+
 
 const escapeText = str => String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 let products=[];
@@ -462,6 +494,7 @@ async function syncCloud(){
 const ADMIN_EMAIL='admin@petsgool.com';
 let authRequest=0;
 function lockReport(){
+  setReviewTab('review');element('stockFrame').removeAttribute('src');
   cloudEpoch++;cloudBusy=false;cloudLoaded=false;
   cloudUser=null;cloudPending=Object.create(null);saved=Object.create(null);
   products=[];filtered=[];productIds.clear();labels.clear();element('rows').replaceChildren();
